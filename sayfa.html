@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontrast Tablosu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🎨 Kontrast Tablosu</h1>
+    <p>Paletini yapıştır; her rengin her zeminde yazı olarak okunup okunmadığını WCAG ölçüsüyle tek tabloda göstereyim. Geçmeyenler için tonu koruyup en yakın geçen rengi önereyim, bir de DESIGN.md parçası çıkarayım.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart">
+        <h2>Palet</h2>
+        <label for="palet">Her satıra bir renk: <code>ad: #renk</code></label>
+        <textarea id="palet" rows="11" spellcheck="false"></textarea>
+        <p class="not" id="paletNot"></p>
+        <label>Hedef
+          <select id="hedef">
+            <option value="4.5">AA · normal yazı (4,5:1)</option>
+            <option value="7">AAA · normal yazı (7:1)</option>
+            <option value="3">AA · büyük yazı ve simge (3:1)</option>
+          </select>
+        </label>
+        <div class="dugmeler"><button type="button" id="ornek" class="ikinci">Efendi paletini koy</button></div>
+      </div>
+
+      <div class="kart">
+        <h2>DESIGN.md parçası</h2>
+        <textarea id="md" rows="12" readonly spellcheck="false"></textarea>
+        <div class="dugmeler"><button type="button" id="kopyala">Kopyala</button><span class="not" id="kopyaNot"></span></div>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet"></div>
+      <div class="kart">
+        <h2>Tablo <small>satır: yazı rengi · sütun: zemin</small></h2>
+        <div class="tablo-kap"><table class="matris" id="matris"></table></div>
+        <div class="lejant"><span><b>✓</b> seçili hedefi geçiyor</span><span><b>B</b> sadece büyük yazı</span><span><b>✕</b> yazı için geçmez</span><span>Hücrede renkler olduğu gibi; nasıl göründüğüne kendin de bak.</span></div>
+      </div>
+      <div class="kart" id="ayrinti"></div>
+    </section>
+  </main>
+
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>

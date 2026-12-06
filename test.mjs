@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { uret } from './yap.mjs';
 import { hexOku, hexYaz, goreliParlaklik, kontrast, seviye, oranYaz, oklch, duzelt, paletOku, matris, ozet, designMd, ORNEK_PALET } from './core.mjs';
 
 let sayac = 0;
@@ -81,6 +83,14 @@ kontrol('DESIGN.md: belirteç tablosu ve sadece en az 3:1 olan çiftler', () => 
   assert.equal(md.split('\n').filter(l => /^\| `.+` \| `.+` \| \d/.test(l)).length, 6);
   const az = designMd(paletOku('a: #777\nb: #888').renkler);
   assert.equal(az.split('\n').filter(l => /^\| `.+` \| `.+` \| \d/.test(l)).length, 0, 'birbirine yakın griler listeye girmez');
+});
+
+kontrol('index.html güncel: sayfa.html + style.css + core.mjs + app.mjs’ten üretilenle aynı (değilse: node yap.mjs)', () => {
+  assert.equal(readFileSync(new URL('index.html', import.meta.url), 'utf8'), uret());
+});
+kontrol('index.html ayrı modül dosyası yüklemiyor (çift tıklayınca çalışsın)', () => {
+  const h = readFileSync(new URL('index.html', import.meta.url), 'utf8');
+  assert.ok(!/<script[^>]+src=/.test(h) && !/href="style\.css"/.test(h));
 });
 
 console.log(`${sayac} kontrol geçti.`);

@@ -8,7 +8,7 @@ Aklıma bu geldi: bir renk paleti seçerken renklerin yan yana güzel durup durm
 
 ## Ben nasıl kullanıyorum?
 
-1. Klasörde `python3 -m http.server 8000` komutunu çalıştırıp tarayıcıda `http://localhost:8000` adresini açıyorum. (`?ornek` eklersem kendi koyu temalı Efendi paletim açılıyor.)
+1. `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor. İlk açılışta kendi koyu temalı Efendi paletim yüklü geliyor.
 2. **Palet** kutusuna her satıra bir renk yazıyorum. Şu yazımların hepsini okuyor:
    - `ad: #renk`
    - CSS'teki gibi `--ad: #renk;`
@@ -20,7 +20,8 @@ Aklıma bu geldi: bir renk paleti seçerken renklerin yan yana güzel durup durm
 
 ## Ben içeride ne yaptım?
 
-- `core.mjs` bütün hesabı yapıyor, `app.mjs` sadece ekranı çiziyor.
+- `core.mjs` bütün hesabı yapıyor, `app.mjs` sadece ekranı çiziyor. Stiller `style.css`'te, sayfanın iskeleti `sayfa.html`'de.
+- **Tek dosya:** `node yap.mjs` bu dört dosyayı birleştirip içine her şeyin gömülü olduğu `index.html`'i üretiyor. Tarayıcılar, dosyaya çift tıklanarak açılan bir sayfada ayrı bir JavaScript modül dosyasını güvenlik gereği yüklemiyor; gömülü olunca bu sorun kalkıyor. Kaynak dosyalardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 - **Göreli parlaklık:** her sRGB kanalını doğrusal ışığa çeviriyorum (0,04045 eşiği ve 2,4 üssü), sonra 0,2126·R + 0,7152·G + 0,0722·B. Gözümüz yeşile en duyarlı olduğu için onun ağırlığı en büyük.
 - **Kontrast oranı:** (açık olanın parlaklığı + 0,05) / (koyu olanın parlaklığı + 0,05). 1:1 ile 21:1 arasında.
 - **Seviyeler:**
@@ -37,7 +38,7 @@ Aklıma bu geldi: bir renk paleti seçerken renklerin yan yana güzel durup durm
 
 ## Ben neyi sınadım?
 
-Ben `node test.mjs` komutunu çalıştırdım. **15 kontrol** geçti.
+Ben `node test.mjs` komutunu çalıştırdım. **17 kontrol** geçti.
 
 - **Bilinen değerler:**
   - Beyazın parlaklığı 1, siyahın 0; siyah–beyaz 21:1, aynı renk 1:1.
@@ -64,6 +65,7 @@ Denerken bulduklarım:
 
 - **Soluk hücreler yanıltıyordu:** ilk sürümde geçmeyen hücreleri yarı saydam yapmıştım. Ama bir kontrast aracında hücrenin rengini değiştirmek, gördüğün şeyi yanlış yapar. Renkleri olduğu gibi bıraktım, sadece köşeye ✕ ya da B işareti koydum.
 - **Zayıf bir test:** DESIGN.md testine yazdığım bir satır hiçbir şeyi denetlemiyordu. Onu, listedeki çift sayısını gerçekten sayan bir kontrolle değiştirdim.
+- **Çift tıklayınca boş geliyordu:** yayından sonra `index.html`'i dosya olarak açınca sayfanın iskeleti ve renkleri geliyor ama tablo boş kalıyordu. Sebep, tarayıcının dosyadan açılan sayfada ayrı modül dosyasını (`app.mjs`) yüklememesi. Stili ve betiği `index.html`'in içine gömdüm; ekran görüntüsüyle çift tıklanmış halini de denedim. Testlere de `index.html`'in kaynak dosyalarla aynı olup olmadığını ve ayrı dosya yüklemediğini denetleyen iki kontrol ekledim. `style.css`'e tek satır ekleyip denedim; test bunu hemen yakaladı.
 
 Benim sınırlarım var:
 
